@@ -13,7 +13,8 @@
     "android:key": "node scripts/create_android_key.mjs",
     "android:open": "cap open android",
     "start": "node scripts/start_server.mjs",
-    "clean": "node scripts/clean_project.mjs"
+    "clean": "node scripts/clean_project.mjs",
+    "serve": "node scripts/start_server.mjs --serve-only"
   },
   "dependencies": {
     "@capacitor/android": "^9.1.1",

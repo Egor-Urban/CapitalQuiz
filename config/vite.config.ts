@@ -11,7 +11,8 @@ const vite_config = {
   plugins: [react(), countries_plugin()],
   define: { 'import.meta.env.VITE_UPDATE_SERVER': JSON.stringify(country_update_server(read_build_config())) },
   css: { postcss: { plugins: [tailwindcss({ config: './config/tailwind.config.js' }), autoprefixer()] } },
-  server: { host: true, port: 3000 }
+  server: { host: '127.0.0.1', port: 3000 },
+  preview: { host: '127.0.0.1' }
 };
 
 

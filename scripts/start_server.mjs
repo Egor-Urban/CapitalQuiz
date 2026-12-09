@@ -18,12 +18,14 @@ const ROOT = new URL('../', import.meta.url);
 
 async function main() {
   const port = Number(process.env.PORT ?? 3000);
-  const host = process.env.HOST ?? '0.0.0.0';
+  const host = process.env.HOST ?? '127.0.0.1';
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
     throw new Error('PORT must be a whole number from 1 to 65535');
   }
-  await install_packages();
-  execFileSync(process.execPath, ['scripts/build_web.mjs'], { cwd: ROOT, stdio: 'inherit' });
+  if (!process.argv.includes('--serve-only')) {
+    await install_packages();
+    execFileSync(process.execPath, ['scripts/build_web.mjs'], { cwd: ROOT, stdio: 'inherit' });
+  }
   const server = await create_web_server(fileURLToPath(new URL('dist/', ROOT)));
   const report_error = (error) => {
     console.error(error.message);

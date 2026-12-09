@@ -46,6 +46,35 @@ function send_json(request, response, status, text, cache_control = 'no-store') 
 
 export function create_countries_api(file = COUNTRIES_FILE) {
   const versions = new Map();
+  let cached_database;
+  let pending_read;
+  let next_read = 0;
+
+
+  async function get_database() {
+    if (pending_read) {
+      return pending_read;
+    }
+    if (Date.now() < next_read) {
+      if (!cached_database) {
+        throw new Error('Country data is not ready');
+      }
+
+      return cached_database;
+    }
+    pending_read = read_database(file);
+    try {
+      cached_database = await pending_read;
+    } catch (error) {
+      cached_database = undefined;
+      throw error;
+    } finally {
+      next_read = Date.now() + 1000;
+      pending_read = undefined;
+    }
+
+    return cached_database;
+  }
 
 
   async function handle_api(request, response) {
@@ -69,8 +98,13 @@ export function create_countries_api(file = COUNTRIES_FILE) {
 
       return true;
     }
+    if (path !== `${API_PATH}hash` && !/^[a-f0-9]{64}\.json$/.test(path.slice(API_PATH.length))) {
+      send_json(request, response, 404, '{"error":"Country version is not found"}');
+
+      return true;
+    }
     try {
-      const database = await read_database(file);
+      const database = await get_database();
       versions.set(database.hash, database.text);
       if (versions.size > 8) {
         versions.delete(versions.keys().next().value);
