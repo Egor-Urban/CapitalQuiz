@@ -1,0 +1,74 @@
+// ./native/android/app/build.gradle
+
+apply plugin: 'com.android.application'
+
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+
+def package_data = new groovy.json.JsonSlurper().parse(rootProject.file('../../package.json'))
+def version_parts = package_data.version.tokenize('.').collect { it.toInteger() }
+def signing_file = rootProject.file(System.getenv('CAPITALQUIZ_SIGNING_FILE') ?: 'signing.properties')
+def signing_data = new Properties()
+if (signing_file.exists()) {
+    signing_file.withReader('UTF-8') { signing_data.load(it) }
+}
+
+android {
+    namespace 'ru.ezr.capquiz'
+    compileSdk rootProject.ext.compileSdkVersion
+
+    defaultConfig {
+        applicationId 'ru.ezr.capquiz'
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode version_parts[0] * 10000 + version_parts[1] * 100 + version_parts[2]
+        versionName package_data.version
+    }
+
+    signingConfigs {
+        release {
+            if (signing_file.exists()) {
+                storeFile rootProject.file(System.getenv('CAPITALQUIZ_KEY_FILE') ?: signing_data['store_file'])
+                storePassword signing_data['store_password']
+                keyAlias signing_data['key_alias']
+                keyPassword signing_data['key_password']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    flatDir {
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+}
+
+apply from: 'capacitor.build.gradle'
+
+gradle.taskGraph.whenReady { graph ->
+    if (graph.allTasks.any { it.name.toLowerCase().contains('release') }) {
+        if (!signing_file.exists() || ['store_file', 'store_password', 'key_alias', 'key_password'].any { !signing_data[it] }) {
+            throw new GradleException('Release signing is missing. Run npm run android:key')
+        }
+        if (!rootProject.file(System.getenv('CAPITALQUIZ_KEY_FILE') ?: signing_data['store_file']).isFile()) {
+            throw new GradleException('Release key file is missing')
+        }
+    }
+}

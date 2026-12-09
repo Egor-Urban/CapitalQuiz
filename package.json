@@ -1,0 +1,50 @@
+{
+  "name": "capital-quiz",
+  "private": true,
+  "version": "2.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config config/vite.config.ts",
+    "build": "node scripts/build_web.mjs",
+    "preview": "vite preview --config config/vite.config.ts",
+    "check": "tsc --noEmit",
+    "android:sync": "npm run build && cap sync android",
+    "android:build": "node scripts/build_android.mjs",
+    "android:key": "node scripts/create_android_key.mjs",
+    "android:open": "cap open android",
+    "start": "node scripts/start_server.mjs",
+    "clean": "node scripts/clean_project.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/status-bar": "^9.0.2",
+    "canvas-confetti": "^1.9.4",
+    "framer-motion": "^11.11.17",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^22.9.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "typescript": "^5.6.3",
+    "vite": "^7.3.8"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "overrides": {
+    "@capacitor/cli": {
+      "tar": "^8.1.5"
+    }
+  }
+}

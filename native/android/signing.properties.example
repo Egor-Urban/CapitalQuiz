@@ -1,0 +1,6 @@
+# ./native/android/signing.properties.example
+
+store_file=/absolute/path/to/release.jks
+store_password=replace_me
+key_alias=capitalquiz
+key_password=replace_me

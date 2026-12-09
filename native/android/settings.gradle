@@ -1,0 +1,5 @@
+// ./native/android/settings.gradle
+
+include ':app'
+
+apply from: 'capacitor.settings.gradle'

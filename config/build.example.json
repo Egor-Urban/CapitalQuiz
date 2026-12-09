@@ -1,0 +1,10 @@
+{
+  "java_home": "/path/to/jdk-21",
+  "android_sdk": "/path/to/android-sdk",
+  "gradle_cache": ".local/gradle",
+  "signing_properties": "native/android/signing.properties",
+  "key_file": ".local/android/release.jks",
+  "key_alias": "capitalquiz",
+  "key_owner": "CN=CapitalQuiz",
+  "update_server": ""
+}

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- ./native/android/app/src/main/res/values/strings.xml -->
+
+<resources>
+    <string name="app_name">CapitalQuiz</string>
+    <string name="title_activity_main">CapitalQuiz</string>
+    <string name="package_name">ru.ezr.capquiz</string>
+    <string name="custom_url_scheme">ru.ezr.capquiz</string>
+</resources>
