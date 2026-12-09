@@ -140,3 +140,6 @@ Run commands from the project root. `npm start` and `npm run android:build` inst
 | `npm run android:sync` | Build web and sync Android |
 | `npm run android:open` | Open Android Studio |
 | `npm run clean` | Remove dependencies, tests, caches and builds; keep source, Git, local configs and keys |
+
+
+Артём Михайлович, привет
